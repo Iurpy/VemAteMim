@@ -11,7 +11,7 @@ import InicioProfissional from './InicioProfissional'
 
 export const metadata = { title: 'Início | Vem Até Mim' }
 
-const DESTAQUES = ['Manicure', 'Pedicure', 'Corte masculino', 'Corte feminino', 'Barba', 'Escova']
+const DESTAQUES = ['Manicure', 'Corte masculino', 'Diarista', 'Eletricista', 'Cuidador de idosos', 'Pequenos reparos']
 
 export default async function PaginaConta() {
   const supabase = await criarClienteServidor()
@@ -29,7 +29,7 @@ export default async function PaginaConta() {
 
   const [{ data: perfil }, { data: servicos }, { data: proximos }] = await Promise.all([
     supabase.from('perfis').select('nome, tipo, bairro, cidade, uf').eq('id', user.id).single(),
-    supabase.from('servicos').select('id, nome').eq('exige_revisao', false),
+    supabase.from('servicos').select('id, nome').eq('exige_revisao', false).eq('ativo', true),
     supabase
       .from('agendamentos')
       .select(CAMPOS_AGENDAMENTO)

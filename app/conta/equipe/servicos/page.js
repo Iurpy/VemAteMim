@@ -22,8 +22,8 @@ export default async function PaginaRevisarServicos() {
     <div className="pagina-branca formulario">
       <CabecalhoBranco titulo="Serviços para revisar" voltar="/conta/equipe" rotuloVoltar="Voltar para os números" />
       <p className="fraco">
-        Serviços que as profissionais cadastraram como &quot;Outro serviço&quot;. Serviços de saúde, como
-        fisioterapia e enfermagem, ficam fora do piloto.
+        Serviços que as profissionais cadastraram como &quot;Outro serviço&quot;. Serviços de saúde que não
+        estão na lista, como enfermagem, ficam fora do piloto.
       </p>
 
       {!pendentes?.length ? (

@@ -32,7 +32,7 @@ export default function FormServico({ servicoId }) {
       const { data: { user } } = await supabase.auth.getUser()
       setUserId(user.id)
       const [{ data: servicos }, { data: meus }] = await Promise.all([
-        supabase.from('servicos').select('id, nome, descricao, duracao_min, exige_revisao').order('id'),
+        supabase.from('servicos').select('id, nome, descricao, duracao_min, exige_revisao, ativo').order('exige_revisao').order('nome'),
         supabase.from('profissional_servicos').select('*').eq('profissional_id', user.id),
       ])
       if (editando) {
@@ -47,9 +47,9 @@ export default function FormServico({ servicoId }) {
         })
         setCatalogo(servicos ?? [])
       } else {
-        // Na hora de adicionar, só mostra o que ela ainda não tem
+        // Na hora de adicionar, só mostra o que está no catálogo e ela ainda não tem
         const jaTem = new Set((meus ?? []).map((m) => m.servico_id))
-        setCatalogo((servicos ?? []).filter((s) => !jaTem.has(s.id)))
+        setCatalogo((servicos ?? []).filter((s) => s.ativo && !jaTem.has(s.id)))
       }
       setCarregando(false)
     }
@@ -160,7 +160,7 @@ export default function FormServico({ servicoId }) {
             <div className="aviso info">
               <p>
                 Serviços fora da lista passam por uma revisão rápida da equipe antes de aparecer na busca.
-                Serviços de saúde, como fisioterapia e enfermagem, ainda não são aceitos.
+                Serviços de saúde que não estão na lista, como enfermagem, ainda não são aceitos.
               </p>
             </div>
           )}

@@ -24,7 +24,7 @@ export default function BuscaProfissionais({ buscaInicial, servicoInicial }) {
     async function carregar() {
       const [{ data: v }, { data: s }, { data: { user } }] = await Promise.all([
         supabase.from('vitrine').select('*'),
-        supabase.from('servicos').select('id, nome').eq('exige_revisao', false).order('id'),
+        supabase.from('servicos').select('id, nome').eq('exige_revisao', false).eq('ativo', true).order('nome'),
         supabase.auth.getUser(),
       ])
       setOfertas(v ?? [])

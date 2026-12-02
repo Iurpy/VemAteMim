@@ -22,7 +22,7 @@ export default function ListaServicos({ aviso }) {
     const { data: { user } } = await supabase.auth.getUser()
     const { data, error } = await supabase
       .from('profissional_servicos')
-      .select('*, servicos(nome)')
+      .select('*, servicos(nome, ativo)')
       .eq('profissional_id', user.id)
       .order('criado_em')
     if (error) setMensagem(traduzirErro(error))
@@ -68,7 +68,10 @@ export default function ListaServicos({ aviso }) {
           {servicos.map((s) => {
             const categoria = s.servicos?.nome
             const { Icone } = infoServico(categoria)
-            const situacao = s.ativo ? SITUACAO_SERVICO[s.situacao] : { rotulo: 'Pausado', classe: 'neutro' }
+            const foraDoCatalogo = s.servicos?.ativo === false
+            const situacao = foraDoCatalogo
+              ? { rotulo: 'Saiu do catálogo', classe: 'neutro' }
+              : s.ativo ? SITUACAO_SERVICO[s.situacao] : { rotulo: 'Pausado', classe: 'neutro' }
             return (
               <li key={s.servico_id} className="item item-servico">
                 <div className="item-servico-topo">
@@ -90,9 +93,11 @@ export default function ListaServicos({ aviso }) {
                   <Link href={`/conta/servicos/${s.servico_id}`} className="botao pequeno secundario">
                     <Pencil size={18} aria-hidden="true" /> Editar<span className="so-leitor"> {s.titulo || categoria}</span>
                   </Link>
-                  <button type="button" className="botao pequeno secundario" onClick={() => alternarAtivo(s)}>
-                    {s.ativo ? 'Pausar' : 'Voltar a oferecer'}<span className="so-leitor"> {s.titulo || categoria}</span>
-                  </button>
+                  {!foraDoCatalogo && (
+                    <button type="button" className="botao pequeno secundario" onClick={() => alternarAtivo(s)}>
+                      {s.ativo ? 'Pausar' : 'Voltar a oferecer'}<span className="so-leitor"> {s.titulo || categoria}</span>
+                    </button>
+                  )}
                 </div>
               </li>
             )
