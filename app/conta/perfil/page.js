@@ -24,7 +24,7 @@ export default async function PaginaPerfil() {
           <div className="saudacao">
             <span className="avatar" aria-hidden="true">{nome.charAt(0).toUpperCase()}</span>
             <div>
-              <span className="saudacao-pequena">{perfil?.tipo === 'profissional' ? 'Profissional' : 'Cliente'}</span>
+              <span className="saudacao-pequena">{{ profissional: 'Profissional', admin: 'Equipe' }[perfil?.tipo] ?? 'Cliente'}</span>
               <h1>{nome}</h1>
             </div>
           </div>

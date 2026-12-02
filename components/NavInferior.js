@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Briefcase, Calendar, Clock, House, Search, User } from 'lucide-react'
+import { BarChart3, Briefcase, Calendar, ClipboardCheck, Clock, House, Search, ShieldAlert, User, Users } from 'lucide-react'
 import Logo from './Logo'
 
 const MENU_CLIENTE = [
@@ -20,12 +20,20 @@ const MENU_PROFISSIONAL = [
   { href: '/conta/perfil', rotulo: 'Perfil', Icone: User, tambem: ['/conta/familia', '/conta/bairros'] },
 ]
 
+const MENU_EQUIPE = [
+  { href: '/conta/equipe', rotulo: 'Números', Icone: BarChart3, exato: true },
+  { href: '/conta/equipe/servicos', rotulo: 'Revisar', Icone: ClipboardCheck },
+  { href: '/conta/equipe/ocorrencias', rotulo: 'Casos', Icone: ShieldAlert },
+  { href: '/conta/equipe/profissionais', rotulo: 'Parceiras', Icone: Users },
+  { href: '/conta/perfil', rotulo: 'Perfil', Icone: User },
+]
+
 export default function NavInferior({ tipo = 'cliente' }) {
   const caminho = usePathname()
-  const itens = tipo === 'profissional' ? MENU_PROFISSIONAL : MENU_CLIENTE
+  const itens = tipo === 'admin' ? MENU_EQUIPE : tipo === 'profissional' ? MENU_PROFISSIONAL : MENU_CLIENTE
   const ativo = (item) =>
-    item.href === '/conta'
-      ? caminho === '/conta'
+    item.href === '/conta' || item.exato
+      ? caminho === item.href
       : [item.href, ...(item.tambem ?? [])].some((h) => caminho.startsWith(h))
 
   return (

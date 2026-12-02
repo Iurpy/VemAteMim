@@ -145,3 +145,22 @@ marque um atendimento para daqui a 2 horas e meia e teste a partir de 30 minutos
   select * from ocorrencias where situacao <> 'resolvida';
   ```
   A tela da equipe para isso entra na próxima etapa.
+
+## Roteiro de testes da área da equipe
+
+Antes: rode `v2_07_area_da_equipe.sql` no Supabase e transforme uma conta em equipe:
+
+```sql
+update perfis set tipo = 'admin'
+where id = (select id from auth.users where email = 'seu@email.com');
+```
+
+- [ ] Entre com essa conta: o site abre direto em **Números do piloto**, com o menu Números, Revisar, Casos, Parceiras e Perfil.
+- [ ] Troque o período (Este mês, Últimos 30 dias, Desde o início) e veja os números mudarem.
+- [ ] Com uma conta de profissional, cadastre um "Outro serviço". Na equipe, ele aparece em **Revisar**.
+- [ ] Recuse sem motivo: pede o motivo. Recuse com motivo: a profissional vê o motivo em Meus serviços.
+- [ ] Cadastre outro e use **Encaixar numa categoria**: ele aparece na busca dentro da categoria escolhida.
+- [ ] Gere um caso em análise (roteiro do dia do atendimento). Em **Casos**, decida "Devolver uma parte" com R$ 20.
+      Na tela do atendimento aparecem a devolução e o repasse proporcional.
+- [ ] Em **Parceiras**, suspenda uma profissional: ela some da busca. Reative: ela volta.
+- [ ] Entre com uma conta de cliente e tente abrir /conta/equipe: o site manda de volta para o início.

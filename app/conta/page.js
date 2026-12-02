@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import { ChevronRight, MapPin, Search } from 'lucide-react'
 import { criarClienteServidor } from '@/lib/supabase/server'
 import TopoAzul from '@/components/TopoAzul'
@@ -17,6 +18,7 @@ export default async function PaginaConta() {
   const { data: { user } } = await supabase.auth.getUser()
 
   const { data: tipoPerfil } = await supabase.from('perfis').select('tipo').eq('id', user.id).single()
+  if (tipoPerfil?.tipo === 'admin') redirect('/conta/equipe')
   if (tipoPerfil?.tipo === 'profissional') return <InicioProfissional supabase={supabase} user={user} />
 
   await supabase.rpc('liberar_reservas_vencidas')
