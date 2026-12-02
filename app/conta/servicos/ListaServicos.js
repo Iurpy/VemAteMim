@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { Pencil, Plus } from 'lucide-react'
 import { criarClienteNavegador } from '@/lib/supabase/client'
 import { traduzirErro } from '@/lib/erros'
-import { COMISSAO, SITUACAO_SERVICO, TAXA, brl, textoDuracao } from '@/lib/profissional'
+import { COMISSAO, SITUACAO_SERVICO, brl, textoDuracao } from '@/lib/profissional'
 import CabecalhoBranco from '@/components/CabecalhoBranco'
 import { infoServico } from '@/components/IconeServico'
 
@@ -46,7 +46,7 @@ export default function ListaServicos({ aviso }) {
     <div className="pagina-branca">
       <CabecalhoBranco titulo="Meus serviços" voltar="/conta" rotuloVoltar="Voltar para o início" />
       <p className="fraco">
-        O cliente paga o seu preço mais {brl(TAXA)} de taxa. Você recebe {100 - COMISSAO * 100}% do seu preço.
+        O cliente paga o seu preço. A plataforma fica com {COMISSAO * 100}% e você recebe {100 - COMISSAO * 100}%.
       </p>
 
       {sucesso && <div className="aviso sucesso" role="status"><p><strong>{sucesso}</strong></p></div>}
@@ -85,7 +85,7 @@ export default function ListaServicos({ aviso }) {
                 <p className="preco-linha">
                   <strong>{brl(s.preco)}</strong>, {textoDuracao(s.duracao_min)}
                 </p>
-                <p className="fraco">O cliente paga {brl(Number(s.preco) + TAXA)}. Você recebe {brl(Number(s.preco) * (1 - COMISSAO))}.</p>
+                <p className="fraco">Você recebe {brl(Number(s.preco) * (1 - COMISSAO))} por atendimento.</p>
                 <div className="acoes-item">
                   <Link href={`/conta/servicos/${s.servico_id}`} className="botao pequeno secundario">
                     <Pencil size={18} aria-hidden="true" /> Editar<span className="so-leitor"> {s.titulo || categoria}</span>

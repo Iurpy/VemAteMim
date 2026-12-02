@@ -97,7 +97,7 @@ Crie uma conta escolhendo **"Sou profissional"**.
 - [ ] O início mostra "Complete seu cadastro" com 4 passos e "Você ainda não aparece na busca".
 - [ ] **Perfil**: preencha o endereço pelo CEP. O passo "Seu endereço" fica marcado.
 - [ ] **Onde eu atendo**: adicione um bairro pelo CEP e outro pelo nome, remova um, salve.
-- [ ] **Serviços**: adicione "Manicure" com preço 60,00. Confira "O cliente paga R$ 63,00" e "Você recebe R$ 51,00".
+- [ ] **Serviços**: adicione "Manicure" com preço 60,00. Confira "O cliente paga R$ 60,00" e "Você recebe R$ 51,00".
 - [ ] Adicione "Outro serviço" sem nome: deve pedir o nome e a descrição. Com eles, fica "Esperando revisão da equipe".
 - [ ] Pause a manicure e volte a oferecer. Edite o preço. Exclua o "Outro serviço".
 - [ ] **Horários**: adicione segunda e quarta das 08:00 às 12:00. Tente adicionar segunda das 10:00 às 14:00: deve avisar que bate com outro horário.
@@ -109,3 +109,39 @@ Crie uma conta escolhendo **"Sou profissional"**.
   update profissional_servicos set situacao = 'aprovado', revisado_em = now()
   where servico_id = (select id from servicos where nome = 'Outro serviço');
   ```
+
+## Roteiro de testes do agendamento
+
+Antes: rode `v2_04_agendamento.sql` no Supabase. Tenha uma profissional com bairro, serviço e horários cadastrados.
+
+- [ ] Como **cliente** de um bairro atendido: Buscar > Agendar. Os 4 passos aparecem (Para quem, Serviço, Dia e horário, Conferir).
+- [ ] Um familiar de bairro não atendido aparece desabilitado, com o aviso.
+- [ ] Só aparecem horários dentro da agenda dela, a partir de 2 horas para frente, até 30 dias.
+- [ ] Reserve: a tela do atendimento mostra "Aguardando pagamento" e o tempo correndo.
+- [ ] Pague com Pix: vira "Confirmado". Volte em Agendar: aquele horário e a meia hora seguinte sumiram.
+- [ ] Como **profissional**: o atendimento aparece no Início e na Agenda, com o endereço.
+- [ ] Profissional cancela sem motivo: pede o motivo. Com motivo: cancela e mostra o estorno.
+- [ ] Cliente cancela um atendimento a mais de 1 dia: estorno. A menos de 1 dia: o botão não aparece.
+- [ ] Reserve e espere 15 minutos sem pagar: vira "Reserva expirada" e o horário volta a ficar livre.
+
+## Roteiro de testes do dia do atendimento
+
+Antes: rode `v2_05_dia_do_atendimento.sql` no Supabase. Dica: para não esperar o horário de verdade,
+marque um atendimento para daqui a 2 horas e meia e teste a partir de 30 minutos antes.
+
+- [ ] **Profissional**, até 30 min antes do horário: aparece "O botão Cheguei aparece 30 minutos antes".
+- [ ] A partir de 30 min antes: toque em **Cheguei** e permita a localização. Vira "Em atendimento".
+- [ ] Toque em **Terminei**. Vira "Confirme o atendimento".
+- [ ] **Cliente**: o início mostra o aviso amarelo "O atendimento aconteceu?". Tente agendar outro: não deixa.
+- [ ] Responda **Sim, aconteceu**: vira "Concluído", aparece a avaliação. Dê 5 estrelas.
+- [ ] Na busca, a nota da profissional aparece no cartão dela.
+- [ ] Outro atendimento em que a profissional **não** toca em Cheguei: 30 min depois do horário, o cliente toca em
+      "A profissional não veio" e recebe o estorno na hora.
+- [ ] Outro em que ela toca em Cheguei e o cliente diz que não veio: fica "Em análise".
+- [ ] Outro em que ninguém atende: 15 min depois do horário, a profissional toca em "Cheguei, mas ninguém atendeu".
+- [ ] Para decidir uma ocorrência "Em análise" (equipe), no SQL Editor:
+  ```sql
+  -- veja as abertas
+  select * from ocorrencias where situacao <> 'resolvida';
+  ```
+  A tela da equipe para isso entra na próxima etapa.

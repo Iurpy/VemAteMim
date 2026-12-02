@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { criarClienteNavegador } from '@/lib/supabase/client'
 import { traduzirErro } from '@/lib/erros'
 import {
-  COMISSAO, DURACOES, TAXA, brl, lerPreco, precoParaTela, textoDuracao,
+  COMISSAO, DURACOES, brl, lerPreco, precoParaTela, textoDuracao,
 } from '@/lib/profissional'
 import Campo from '@/components/Campo'
 import ResumoErros from '@/components/ResumoErros'
@@ -216,7 +216,7 @@ export default function FormServico({ servicoId }) {
 
           {preco > 0 && (
             <div className="resumo-preco" aria-live="polite">
-              <p>O cliente paga <strong>{brl(preco + TAXA)}</strong> (seu preço + {brl(TAXA)} de taxa).</p>
+              <p>O cliente paga <strong>{brl(preco)}</strong>. A plataforma fica com {COMISSAO * 100}% ({brl(preco * COMISSAO)}).</p>
               <p>Você recebe <strong>{brl(preco * (1 - COMISSAO))}</strong> por atendimento.</p>
             </div>
           )}

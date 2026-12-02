@@ -16,7 +16,7 @@ export default async function InicioProfissional({ supabase, user }) {
         .eq('profissional_id', user.id).eq('situacao', 'aprovado').eq('ativo', true),
       supabase.from('disponibilidade').select('id', { count: 'exact', head: true }).eq('profissional_id', user.id),
       supabase.from('agendamentos').select(CAMPOS_AGENDAMENTO)
-        .eq('profissional_id', user.id).gte('inicio', new Date().toISOString())
+        .eq('profissional_id', user.id).gte('fim', new Date().toISOString())
         .neq('status', 'cancelado').order('inicio').limit(4),
     ])
 

@@ -584,3 +584,83 @@ input[type="date"] {
   .grade-atalhos { max-width: 760px; }
   .dias-semana { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* =====================================================================
+   Agendamento
+   ===================================================================== */
+.lista-agendamentos > li > .cartao-agendamento { color: var(--texto); text-decoration: none; height: 100%; }
+.lista-agendamentos > li > .cartao-agendamento:hover { border-color: var(--azul-borda); background: var(--fundo-suave); }
+
+.passos-fluxo { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+.passos-fluxo li { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; text-align: center; color: var(--texto-fraco); font-size: 0.75rem; font-weight: 700; }
+.passo-num { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--borda-campo); font-size: 0.85rem; background: var(--fundo); }
+.passos-fluxo .atual { color: var(--azul); }
+.passos-fluxo .atual .passo-num { border-color: var(--azul); background: var(--azul); color: #FFFFFF; }
+.passos-fluxo .feito .passo-num { border-color: var(--verde); background: var(--verde); color: #FFFFFF; }
+:root[data-contraste="alto"] .passos-fluxo .atual .passo-num,
+:root[data-contraste="alto"] .passos-fluxo .feito .passo-num { color: #000; }
+
+.opcao-conta.indisponivel { cursor: not-allowed; background: var(--fundo-suave); box-shadow: none; border-style: dashed; }
+.opcao-alerta { display: block; margin-top: 0.3rem; color: var(--ambar-texto) !important; font-weight: 700; }
+.fluxo > .opcoes-conta .botao { margin-top: 0.4rem; }
+.titulo-passo { font-size: 1.15rem; }
+
+.dias-escolha { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.2rem 0.2rem 0.6rem; margin: 0 -0.2rem 0.8rem; }
+.dias-escolha button {
+  display: flex; flex-direction: column; align-items: center; flex: none; min-width: 4.4rem; padding: 0.5rem 0.3rem;
+  border: 1.5px solid var(--borda-campo); border-radius: 16px; background: var(--fundo); color: var(--texto);
+  font: inherit; cursor: pointer; line-height: 1.2;
+}
+.dias-escolha button span { font-size: 0.75rem; font-weight: 600; text-transform: capitalize; }
+.dias-escolha button strong { font-size: 1.35rem; }
+.horas-escolha { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: 0.5rem; }
+.horas-escolha button {
+  min-height: 52px; border: 1.5px solid var(--borda-campo); border-radius: 14px; background: var(--fundo);
+  color: var(--texto); font: inherit; font-weight: 700; cursor: pointer;
+}
+.dias-escolha button[aria-pressed="true"], .horas-escolha button[aria-pressed="true"] {
+  background: var(--azul); border-color: var(--azul); color: #FFFFFF;
+}
+:root[data-contraste="alto"] .dias-escolha button[aria-pressed="true"],
+:root[data-contraste="alto"] .horas-escolha button[aria-pressed="true"] { color: #000; }
+
+.resumo { margin: 1rem 0 1.2rem; border: 1.5px solid var(--borda); border-radius: 18px; }
+.resumo > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.6rem; padding: 0.75rem 1rem; }
+.resumo > div + div { border-top: 1px solid var(--borda); }
+.resumo dt { color: var(--texto-fraco); font-weight: 600; }
+.resumo dd { margin: 0; font-weight: 600; }
+@media (max-width: 420px) { .resumo > div { grid-template-columns: 1fr; gap: 0.1rem; } }
+.resumo-preco .total { font-size: 1.15rem; margin-top: 0.4rem !important; }
+.acoes-fluxo { display: grid; gap: 0.6rem; margin-top: 1.4rem; }
+
+.chip-status.grande { font-size: 0.95rem; padding: 0.3rem 0.9rem; }
+.acoes-agendamento { display: grid; gap: 0.8rem; margin-top: 1.2rem; }
+.pagamento { border: 2px solid var(--azul-borda); border-radius: 20px; padding: 1.1rem 1rem; }
+.pagamento h2 { margin-bottom: 0.2rem; }
+.tempo { margin-bottom: 0.8rem; }
+
+/* =====================================================================
+   Dia do atendimento
+   ===================================================================== */
+.botao.grande { min-height: 64px; font-size: 1.15rem; }
+.pergunta { border: 2px solid var(--azul-borda); border-radius: 20px; padding: 1.1rem 1rem; }
+.pergunta h2 { font-size: 1.2rem; margin-bottom: 0.8rem; }
+.pergunta .acoes-fluxo { margin-top: 0; }
+.confirmar.neutro { background: var(--fundo-suave); border-color: var(--borda); }
+.confirmar.neutro label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+.estrelas { display: flex; gap: 0.3rem; margin-bottom: 1rem; }
+.estrelas button {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px;
+  border: 1.5px solid var(--borda); background: var(--fundo); color: var(--texto-fraco); cursor: pointer;
+}
+.estrelas button[aria-pressed="true"] { border-color: var(--azul); }
+.estrelas .cheia { color: var(--estrela); fill: var(--estrela); }
+.avaliacao-feita { border: 1.5px solid var(--borda); border-radius: 18px; padding: 0.9rem 1rem; }
+.avaliacao-feita p { margin: 0 0 0.3rem; }
+.estrelas-texto { color: var(--estrela); font-size: 1.6rem; letter-spacing: 0.1em; }
+.banner-confirmar {
+  display: block; margin-bottom: 1.6rem; padding: 1rem 1.1rem; border-radius: 18px;
+  background: var(--ambar-claro); border: 2px solid var(--ambar-texto); color: var(--texto); text-decoration: none;
+}
+.banner-confirmar strong { display: block; font-size: 1.1rem; }
+.banner-confirmar span { display: block; color: var(--texto-fraco); font-weight: 500; }

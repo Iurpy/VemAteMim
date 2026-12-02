@@ -19,6 +19,12 @@ export default async function PaginaConta() {
   const { data: tipoPerfil } = await supabase.from('perfis').select('tipo').eq('id', user.id).single()
   if (tipoPerfil?.tipo === 'profissional') return <InicioProfissional supabase={supabase} user={user} />
 
+  await supabase.rpc('liberar_reservas_vencidas')
+  const { data: pendentes } = await supabase
+    .from('agendamentos').select('id, servicos(nome), nome_atendido')
+    .eq('cliente_id', user.id).eq('status', 'aguardando_confirmacao').limit(1)
+  const pendente = pendentes?.[0]
+
   const [{ data: perfil }, { data: servicos }, { data: proximos }] = await Promise.all([
     supabase.from('perfis').select('nome, tipo, bairro, cidade, uf').eq('id', user.id).single(),
     supabase.from('servicos').select('id, nome').eq('exige_revisao', false),
@@ -26,7 +32,7 @@ export default async function PaginaConta() {
       .from('agendamentos')
       .select(CAMPOS_AGENDAMENTO)
       .eq('cliente_id', user.id)
-      .gte('inicio', new Date().toISOString())
+      .gte('fim', new Date().toISOString())
       .neq('status', 'cancelado')
       .order('inicio')
       .limit(3),
@@ -66,6 +72,12 @@ export default async function PaginaConta() {
       </TopoAzul>
 
       <div className="folha">
+        {pendente && (
+          <Link href={`/conta/agenda/${pendente.id}`} className="banner-confirmar">
+            <strong>O atendimento de {pendente.servicos?.nome?.toLowerCase()} aconteceu?</strong>
+            <span>Toque para responder. Enquanto isso, não dá para marcar outro.</span>
+          </Link>
+        )}
         <div className="secao-titulo">
           <h2>Serviços</h2>
           <Link href="/buscar" className="ver-todos">Ver todos <ChevronRight size={18} aria-hidden="true" /></Link>
